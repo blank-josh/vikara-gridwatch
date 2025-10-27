@@ -1,8 +1,12 @@
 import { motion } from "framer-motion";
 import { Hero } from "@/components/Hero";
 import { EnergyFlowDiagram } from "@/components/EnergyFlowDiagram";
-import { Activity, Zap, TrendingUp } from "lucide-react";
+import { FeatureCard } from "@/components/FeatureCard";
+import { Activity, Zap, TrendingUp, Database, Shield, BarChart3 } from "lucide-react";
 import CountUp from "react-countup";
+import batteryImage from "@/assets/battery-storage.jpg";
+import solarImage from "@/assets/solar-panels.jpg";
+import controlImage from "@/assets/control-center.jpg";
 
 const Index = () => {
   const metrics = [
@@ -92,8 +96,52 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Energy Flow Visualization */}
+      {/* Technology Features */}
       <section className="py-20 px-4">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
+              Advanced Monitoring Technology
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Enterprise-grade infrastructure for complete microgrid control
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <FeatureCard
+              title="Battery Intelligence"
+              description="Advanced monitoring of state of health, depth of discharge, and temperature with predictive maintenance algorithms."
+              icon={Database}
+              image={batteryImage}
+              index={0}
+            />
+            <FeatureCard
+              title="Solar Optimization"
+              description="Real-time solar intensity tracking and power conversion efficiency with automated MPPT control."
+              icon={Zap}
+              image={solarImage}
+              index={1}
+            />
+            <FeatureCard
+              title="Grid Management"
+              description="Smart load balancing and grid synchronization with comprehensive analytics and reporting."
+              icon={BarChart3}
+              image={controlImage}
+              index={2}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Energy Flow Visualization */}
+      <section className="py-20 px-4 bg-card/30">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

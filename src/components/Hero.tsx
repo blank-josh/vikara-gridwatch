@@ -2,22 +2,30 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import heroImage from "@/assets/hero-solar-grid.jpg";
 
 export const Hero = () => {
   const navigate = useNavigate();
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Animated gradient background */}
-      <div className="absolute inset-0 bg-gradient-radial opacity-30" />
+      {/* Hero background image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroImage})` }}
+      />
       
+      {/* Dark overlay for better text contrast */}
+      <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
+      
+      {/* Animated gradient overlay */}
       <motion.div
         className="absolute inset-0"
         animate={{
           background: [
-            "radial-gradient(circle at 20% 50%, hsl(var(--primary) / 0.15) 0%, transparent 50%)",
-            "radial-gradient(circle at 80% 50%, hsl(var(--secondary) / 0.15) 0%, transparent 50%)",
-            "radial-gradient(circle at 20% 50%, hsl(var(--primary) / 0.15) 0%, transparent 50%)",
+            "radial-gradient(circle at 20% 50%, hsl(var(--primary) / 0.2) 0%, transparent 50%)",
+            "radial-gradient(circle at 80% 50%, hsl(var(--secondary) / 0.2) 0%, transparent 50%)",
+            "radial-gradient(circle at 20% 50%, hsl(var(--primary) / 0.2) 0%, transparent 50%)",
           ],
         }}
         transition={{
@@ -29,7 +37,7 @@ export const Hero = () => {
 
       {/* Grid pattern */}
       <div
-        className="absolute inset-0 opacity-10"
+        className="absolute inset-0 opacity-5"
         style={{
           backgroundImage: `linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)`,
           backgroundSize: "50px 50px",

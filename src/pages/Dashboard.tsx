@@ -7,14 +7,30 @@ import { MetricCard } from "@/components/MetricCard";
 import { BatteryGauge } from "@/components/BatteryGauge";
 import { EfficiencyBar } from "@/components/EfficiencyBar";
 import { EnergyFlowDiagram } from "@/components/EnergyFlowDiagram";
+import { TimeRangeSelector } from "@/components/TimeRangeSelector";
+import { AlertPanel } from "@/components/AlertPanel";
 import { generateSimulatedData, MicrogridData } from "@/utils/simulateData";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
-import { Zap, Activity, Battery, Thermometer, Sun, TrendingUp, Gauge, ArrowLeft } from "lucide-react";
+import { Zap, Activity, Battery, Thermometer, Sun, TrendingUp, Gauge, ArrowLeft, Download } from "lucide-react";
+import { toast } from "sonner";
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const [data, setData] = useState<MicrogridData>(generateSimulatedData());
   const [history, setHistory] = useState<MicrogridData[]>([]);
+  const [timeRange, setTimeRange] = useState("1h");
+
+  const handleExportData = () => {
+    const dataStr = JSON.stringify(history, null, 2);
+    const dataBlob = new Blob([dataStr], { type: "application/json" });
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `vikara-data-${new Date().toISOString()}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    toast.success("Data exported successfully");
+  };
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -44,8 +60,19 @@ const Dashboard = () => {
           </h1>
           <p className="text-muted-foreground mt-2">Real-time microgrid monitoring</p>
         </div>
-        <LiveIndicator />
+        <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
+          <LiveIndicator />
+          <Button onClick={handleExportData} variant="outline" className="gap-2">
+            <Download className="w-4 h-4" />
+            Export Data
+          </Button>
+        </div>
       </header>
+
+      {/* Time Range Selector */}
+      <div className="mb-6 flex justify-center">
+        <TimeRangeSelector selectedRange={timeRange} onRangeChange={setTimeRange} />
+      </div>
 
       {/* Metric Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -209,18 +236,28 @@ const Dashboard = () => {
         </motion.div>
       </div>
 
-      {/* Energy Flow Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4 }}
-        className="rounded-2xl bg-card/50 backdrop-blur-sm border border-border p-8 mb-8"
-      >
-        <h3 className="text-2xl font-semibold mb-6 text-foreground text-center">
-          Energy Flow Architecture
-        </h3>
-        <EnergyFlowDiagram />
-      </motion.div>
+      {/* Energy Flow and Alert Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="lg:col-span-2 rounded-2xl bg-card/50 backdrop-blur-sm border border-border p-8"
+        >
+          <h3 className="text-2xl font-semibold mb-6 text-foreground text-center">
+            Energy Flow Architecture
+          </h3>
+          <EnergyFlowDiagram />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+        >
+          <AlertPanel />
+        </motion.div>
+      </div>
     </div>
   );
 };
