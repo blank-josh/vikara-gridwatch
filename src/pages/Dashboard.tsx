@@ -11,7 +11,7 @@ import { TimeRangeSelector } from "@/components/TimeRangeSelector";
 import { AlertPanel } from "@/components/AlertPanel";
 import { generateSimulatedData, MicrogridData } from "@/utils/simulateData";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
-import { Zap, Activity, Battery, Thermometer, Sun, TrendingUp, Gauge, ArrowLeft, Download } from "lucide-react";
+import { Zap, Activity, Battery, Thermometer, Sun, TrendingUp, Gauge, ArrowLeft, Download, Power } from "lucide-react";
 import { toast } from "sonner";
 
 const Dashboard = () => {
@@ -75,7 +75,7 @@ const Dashboard = () => {
       </div>
 
       {/* Metric Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
         <MetricCard
           title="Voltage"
           value={data.voltage}
@@ -86,14 +86,14 @@ const Dashboard = () => {
         <MetricCard
           title="Current"
           value={data.current}
-          unit="A"
+          unit="mA"
           icon={Activity}
           trend="up"
         />
         <MetricCard
           title="Power"
           value={data.power}
-          unit="W"
+          unit="mW"
           icon={Zap}
           trend="up"
         />
@@ -105,6 +105,32 @@ const Dashboard = () => {
           trend="stable"
           decimals={1}
         />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          whileHover={{ scale: 1.02 }}
+          transition={{ duration: 0.3 }}
+          className="relative overflow-hidden rounded-xl bg-card/50 backdrop-blur-sm border border-border p-6 shadow-lg hover:shadow-glow transition-all"
+        >
+          <div className="flex items-start justify-between mb-4">
+            <div className="p-3 rounded-lg bg-primary/10">
+              <Power className="w-5 h-5 text-primary" />
+            </div>
+            <span className={`px-2 py-1 rounded-full text-xs font-semibold ${
+              data.relayState 
+                ? "bg-success/20 text-success" 
+                : "bg-muted text-muted-foreground"
+            }`}>
+              {data.relayState ? "ON" : "OFF"}
+            </span>
+          </div>
+          <h3 className="text-sm font-medium text-muted-foreground mb-2">Relay Status</h3>
+          <div className="flex items-baseline gap-2">
+            <span className="text-3xl font-bold text-foreground">
+              {data.relayState ? "Active" : "Inactive"}
+            </span>
+          </div>
+        </motion.div>
       </div>
 
       {/* Charts Section */}
