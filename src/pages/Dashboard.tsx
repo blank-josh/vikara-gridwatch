@@ -9,6 +9,9 @@ import { EfficiencyBar } from "@/components/EfficiencyBar";
 import { EnergyFlowDiagram } from "@/components/EnergyFlowDiagram";
 import { TimeRangeSelector } from "@/components/TimeRangeSelector";
 import { AlertPanel } from "@/components/AlertPanel";
+import { WeatherWidget } from "@/components/WeatherWidget";
+import { EnergyRecommendation } from "@/components/EnergyRecommendation";
+import { SourceStatusGrid } from "@/components/SourceStatusGrid";
 import { generateSimulatedData, MicrogridData } from "@/utils/simulateData";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { Zap, Activity, Battery, Thermometer, Sun, TrendingUp, Gauge, ArrowLeft, Download, Power } from "lucide-react";
@@ -19,6 +22,34 @@ const Dashboard = () => {
   const [data, setData] = useState<MicrogridData>(generateSimulatedData());
   const [history, setHistory] = useState<MicrogridData[]>([]);
   const [timeRange, setTimeRange] = useState("1h");
+  const [weatherData, setWeatherData] = useState<any>(null);
+
+  // Fetch weather data
+  useEffect(() => {
+    const fetchWeather = async () => {
+      try {
+        const response = await fetch(
+          `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/weather`,
+          {
+            headers: {
+              Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+            },
+          }
+        );
+        if (response.ok) {
+          const weatherRes = await response.json();
+          setWeatherData(weatherRes);
+        }
+      } catch (error) {
+        console.error("Error fetching weather:", error);
+      }
+    };
+
+    fetchWeather();
+    // Refresh every 5 minutes
+    const interval = setInterval(fetchWeather, 5 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleExportData = () => {
     const dataStr = JSON.stringify(history, null, 2);
@@ -72,6 +103,18 @@ const Dashboard = () => {
       {/* Time Range Selector */}
       <div className="mb-6 flex justify-center">
         <TimeRangeSelector selectedRange={timeRange} onRangeChange={setTimeRange} />
+      </div>
+
+      {/* Weather & Recommendation Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <WeatherWidget />
+        <EnergyRecommendation solarVoltage={data.voltage} weatherData={weatherData} />
+      </div>
+
+      {/* Energy Source Status Grid */}
+      <div className="mb-8">
+        <h3 className="text-xl font-semibold mb-4 text-foreground">Energy Sources Status</h3>
+        <SourceStatusGrid solarVoltage={data.voltage} weatherData={weatherData} />
       </div>
 
       {/* Metric Cards Grid */}
