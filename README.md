@@ -1,4 +1,17 @@
+<div align="center">
+
 # Vikara GridWatch
+
+### Prerequisites
+
+> A dashboard for visualizing energy-system telemetry, battery health, and operational status.
+
+[![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)](https://react.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com/)
+
+[Features](#features) • [Tech Stack](#tech-stack) • [Getting Started](#getting-started) • [Architecture](#architecture)
+
+</div>
+ara GridWatch
 
 > A dashboard for visualizing energy-system telemetry, battery health, and operational status.
 
