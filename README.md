@@ -1,57 +1,39 @@
-<div align="center">
-
 # Vikara GridWatch
 
-### An interactive dashboard concept for microgrid monitoring and energy visibility.
+> A dashboard for visualizing energy-system telemetry, battery health, and operational status.
 
-Vikara GridWatch brings key microgrid indicators, energy-flow visualizations, weather context, and monitoring summaries into a responsive web interface.
+Vikara GridWatch is a React-based monitoring interface for energy and grid-related systems. It brings electrical metrics, historical trends, battery indicators, energy-flow visualization, recommendations, weather context, and alerts into one dashboard.
 
-[Overview](#overview) · [Features](#features) · [Getting Started](#getting-started) · [Architecture](#architecture)
+## Dashboard capabilities
 
-</div>
+- **Electrical measurements** — voltage, current, and power trends.
+- **Battery indicators** — state of health and depth of discharge.
+- **System efficiency** — efficiency and solar-intensity metrics.
+- **Relay state** — active/inactive status display.
+- **Historical charts** — time-series visualizations for key electrical measurements.
+- **Energy-flow view** — a visual representation of system energy flow.
+- **Recommendations and alerts** — interface components for operational guidance and status notifications.
+- **Weather context** — a weather widget for the monitoring view.
 
----
+The repository includes Supabase client integration and serverless functions for weather and energy recommendations. Whether values represent live hardware telemetry or simulated/demo data depends on the configured backend and data path. Validate those integrations before presenting the dashboard as a live monitoring system.
 
-## Overview
+## Tech stack
 
-Microgrids combine multiple energy sources, storage systems, and loads. Monitoring these components requires a clear view of electrical measurements and system status.
+- React 18 and TypeScript
+- Vite
+- Tailwind CSS and shadcn/ui
+- Supabase JavaScript client
+- Recharts
+- Framer Motion
+- Lucide React
 
-Vikara GridWatch explores this problem through a dashboard that presents voltage, current, power, battery temperature, relay state, energy-source status, and historical trends.
-
-**Important implementation note:** the current dashboard generates its telemetry values using a simulated-data utility. It should therefore be treated as a monitoring prototype, not as a live hardware-connected system. The weather panel calls a Supabase Edge Function.
-
-## Features
-
-- **Microgrid overview** — Landing page with system metrics and an energy-flow visualization.
-- **Monitoring dashboard** — Displays voltage, current, power, battery temperature, and relay status.
-- **Time-series charts** — Visualizes voltage, current, and power history.
-- **Energy-source status** — Presents source-level status information in a dedicated grid.
-- **Weather context** — Retrieves weather information through a Supabase Edge Function.
-- **Energy recommendations** — Displays recommendations using the available measurement and weather context.
-- **Data export** — Exports the dashboard's collected history as a JSON file.
-- **Responsive interface** — Built with reusable cards, charts, and animated UI elements.
-
-## Tech Stack
-
-| Area | Technologies |
-|---|---|
-| Frontend | React, TypeScript |
-| Build tool | Vite |
-| Styling | Tailwind CSS |
-| UI components | shadcn/ui, Radix UI |
-| Data fetching | TanStack Query |
-| Backend integration | Supabase JavaScript client, Supabase Edge Functions |
-| Charts | Recharts |
-| Motion | Framer Motion |
-| Icons | Lucide React |
-
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js (LTS recommended)
 - npm
-- Supabase project configuration for the weather function
+- A Supabase project if using the connected backend and Edge Functions
 
 ### Installation
 
@@ -61,61 +43,57 @@ cd vikara-gridwatch
 npm install
 ```
 
-Create a `.env` file in the project root:
+### Environment variables
+
+The Supabase client expects the following variables. Create a local `.env` file and fill in values from your own Supabase project:
 
 ```env
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
 ```
 
-Then run:
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Open the URL printed by Vite.
 
-### Available Scripts
+## Available scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Build the application |
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite in development mode |
+| `npm run build` | Build the frontend |
 | `npm run preview` | Preview the production build |
 | `npm run lint` | Run ESLint |
 
-## Application Routes
+## Project structure
 
-| Route | Purpose |
-|---|---|
-| `/` | Project landing page and energy overview |
-| `/dashboard` | Microgrid monitoring dashboard |
+```text
+src/
+├── components/       # Dashboard cards, charts, alerts, and diagrams
+├── integrations/
+│   └── supabase/     # Supabase client and generated types
+├── pages/            # Dashboard and application routes
+├── hooks/
+├── lib/
+└── utils/
+supabase/
+└── functions/
+    ├── energy-recommendation/
+    └── weather/
+```
 
-## Architecture
+## Security note
 
-The application is organized around reusable dashboard components:
+A `.env` file is currently present in the tracked repository tree. Check its contents for credentials or private URLs, remove secrets from version control, and rotate any credential that has been exposed. Use frontend-safe publishable keys only; never put a Supabase service-role key in browser code.
 
-- **Pages** define the landing page and dashboard routes.
-- **Components** render metric cards, battery indicators, source status, charts, alerts, weather, and recommendations.
-- **Utilities** provide the simulated telemetry data used by the dashboard.
-- **Supabase Edge Function** supplies the weather response.
+## Hardware integration boundary
 
-## Current Scope and Next Steps
-
-The repository currently demonstrates the dashboard and its data presentation workflow. A hardware deployment would require a telemetry ingestion layer and integration with the actual microcontroller/sensor network.
-
-Potential next steps:
-1. Replace simulated measurements with authenticated device telemetry.
-2. Define a stable payload schema for voltage, current, temperature, battery, and relay state.
-3. Add persistence for historical readings and alert events.
-4. Validate recommendations against real operating data.
-5. Add device health, stale-data detection, and access control.
-
-## Contributing
-
-Suggestions, bug reports, and pull requests are welcome. Please describe the change and its impact on the monitoring workflow.
+The repository contains the monitoring UI and backend integration points. Sensor calibration, ESP32 connectivity, telemetry transport, and production alert thresholds should only be described as hardware-validated once those paths have been tested end to end.
 
 ## License
 
-No license is currently specified in this repository. Unless a license is added, standard copyright restrictions apply.
+See the repository's license file for the applicable terms.
