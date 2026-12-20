@@ -1,73 +1,121 @@
-# Welcome to your Lovable project
+<div align="center">
 
-## Project info
+# Vikara GridWatch
 
-**URL**: https://lovable.dev/projects/e837cb5b-819e-4573-b5ec-58fd35ea2e02
+### An interactive dashboard concept for microgrid monitoring and energy visibility.
 
-## How can I edit this code?
+Vikara GridWatch brings key microgrid indicators, energy-flow visualizations, weather context, and monitoring summaries into a responsive web interface.
 
-There are several ways of editing your application.
+[Overview](#overview) · [Features](#features) · [Getting Started](#getting-started) · [Architecture](#architecture)
 
-**Use Lovable**
+</div>
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/e837cb5b-819e-4573-b5ec-58fd35ea2e02) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## Overview
 
-**Use your preferred IDE**
+Microgrids combine multiple energy sources, storage systems, and loads. Monitoring these components requires a clear view of electrical measurements and system status.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Vikara GridWatch explores this problem through a dashboard that presents voltage, current, power, battery temperature, relay state, energy-source status, and historical trends.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+**Important implementation note:** the current dashboard generates its telemetry values using a simulated-data utility. It should therefore be treated as a monitoring prototype, not as a live hardware-connected system. The weather panel calls a Supabase Edge Function.
 
-Follow these steps:
+## Features
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+- **Microgrid overview** — Landing page with system metrics and an energy-flow visualization.
+- **Monitoring dashboard** — Displays voltage, current, power, battery temperature, and relay status.
+- **Time-series charts** — Visualizes voltage, current, and power history.
+- **Energy-source status** — Presents source-level status information in a dedicated grid.
+- **Weather context** — Retrieves weather information through a Supabase Edge Function.
+- **Energy recommendations** — Displays recommendations using the available measurement and weather context.
+- **Data export** — Exports the dashboard's collected history as a JSON file.
+- **Responsive interface** — Built with reusable cards, charts, and animated UI elements.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Tech Stack
 
-# Step 3: Install the necessary dependencies.
-npm i
+| Area | Technologies |
+|---|---|
+| Frontend | React, TypeScript |
+| Build tool | Vite |
+| Styling | Tailwind CSS |
+| UI components | shadcn/ui, Radix UI |
+| Data fetching | TanStack Query |
+| Backend integration | Supabase JavaScript client, Supabase Edge Functions |
+| Charts | Recharts |
+| Motion | Framer Motion |
+| Icons | Lucide React |
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm
+- Supabase project configuration for the weather function
+
+### Installation
+
+```bash
+git clone https://github.com/blank-josh/vikara-gridwatch.git
+cd vikara-gridwatch
+npm install
+```
+
+Create a `.env` file in the project root:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
+
+Then run:
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Open the local URL printed by Vite.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Available Scripts
 
-**Use GitHub Codespaces**
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the application |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Application Routes
 
-## What technologies are used for this project?
+| Route | Purpose |
+|---|---|
+| `/` | Project landing page and energy overview |
+| `/dashboard` | Microgrid monitoring dashboard |
 
-This project is built with:
+## Architecture
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+The application is organized around reusable dashboard components:
 
-## How can I deploy this project?
+- **Pages** define the landing page and dashboard routes.
+- **Components** render metric cards, battery indicators, source status, charts, alerts, weather, and recommendations.
+- **Utilities** provide the simulated telemetry data used by the dashboard.
+- **Supabase Edge Function** supplies the weather response.
 
-Simply open [Lovable](https://lovable.dev/projects/e837cb5b-819e-4573-b5ec-58fd35ea2e02) and click on Share -> Publish.
+## Current Scope and Next Steps
 
-## Can I connect a custom domain to my Lovable project?
+The repository currently demonstrates the dashboard and its data presentation workflow. A hardware deployment would require a telemetry ingestion layer and integration with the actual microcontroller/sensor network.
 
-Yes, you can!
+Potential next steps:
+1. Replace simulated measurements with authenticated device telemetry.
+2. Define a stable payload schema for voltage, current, temperature, battery, and relay state.
+3. Add persistence for historical readings and alert events.
+4. Validate recommendations against real operating data.
+5. Add device health, stale-data detection, and access control.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Contributing
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Suggestions, bug reports, and pull requests are welcome. Please describe the change and its impact on the monitoring workflow.
+
+## License
+
+No license is currently specified in this repository. Unless a license is added, standard copyright restrictions apply.
